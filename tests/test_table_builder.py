@@ -14,3 +14,12 @@ def test_build_default_table():
         BettingElement.model_fields.keys()
     )
     assert len(table_summary.rows) == 2
+    assert table_total.title == "TOTAL"
+    assert [column.header for column in table_total.columns] == [
+        "Placed",
+        "Win",
+        "Lost",
+        "Gain",
+    ]
+    assert len(table_total.rows) == 1
+    assert [column._cells[0] for column in table_total.columns] == ["2", "1", "1", "0"]

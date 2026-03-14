@@ -31,6 +31,34 @@ VALID_BETTING_LIST_DICT: dict[str, list[Any]] = {
 }
 
 EMPTY_BETTING_LIST_DICT: dict = {"risky": []}
+ALL_STRATEGIES_BETTING_LIST_DICT: dict[str, Any] = {
+    "total": 2,
+    "safe": [
+        {
+            "id": 1,
+            "team_1": "Team1",
+            "team_2": "Team2",
+            "odds_t1": 2.13,
+            "odds_draw": 3.21,
+            "odds_t2": 2.58,
+            "choice": "team_1",
+            "result": "team_1",
+        }
+    ],
+    "risky": [
+        {
+            "id": 2,
+            "team_1": "Team3",
+            "team_2": "Team4",
+            "odds_t1": 3.13,
+            "odds_draw": 1.21,
+            "odds_t2": 4.58,
+            "choice": "draw",
+            "result": "team_1",
+        }
+    ],
+    "empty": [{}],
+}
 
 
 class TestJsonFunctionnalities:
@@ -64,3 +92,8 @@ class TestJsonFunctionnalities:
     def test_load_empty_betting_list(self):
         result = json_to_betting_list(EMPTY_BETTING_LIST_DICT, Strategy("risky"))
         assert result is None
+
+    def test_load_all_keep_per_bet_strategy(self):
+        result = json_to_betting_list(ALL_STRATEGIES_BETTING_LIST_DICT, Strategy.ALL)
+        assert result is not None
+        assert [bet.strategy for bet in result.bets] == [Strategy.SAFE, Strategy.RISKY]
