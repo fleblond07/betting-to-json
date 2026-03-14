@@ -11,7 +11,9 @@ def json_to_betting_list(
         for strategy in list_of_strategies:
             if strategy == "total":
                 continue
-            list_of_bets.extend(content_to_load[strategy])
+            list_of_bets.extend(
+                [{**bet, "strategy": strategy} for bet in content_to_load[strategy] if bet]
+            )
     else:
         list_of_bets = content_to_load[strategy_name.value]
     if not list_of_bets:
@@ -19,10 +21,7 @@ def json_to_betting_list(
 
     return BettingList(
         bets=[
-            BettingElement(
-                **bet,
-                strategy=strategy_name.value,
-            )
+            BettingElement(**{**bet, "strategy": bet.get("strategy", strategy_name.value)})
             for bet in list_of_bets
             if bet
         ]
