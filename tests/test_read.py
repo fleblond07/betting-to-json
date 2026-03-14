@@ -11,7 +11,7 @@ EXPECTED_ALL_DICT = [
         "odds_t2": 3.1,
         "result": "team_1",
         "choice": "team_1",
-        "strategy": Strategy.ALL,
+        "strategy": Strategy.SAFE,
     },
     {
         "id": 1,
@@ -22,7 +22,7 @@ EXPECTED_ALL_DICT = [
         "odds_t2": 3.1,
         "result": "team_1",
         "choice": "team_1",
-        "strategy": Strategy.ALL,
+        "strategy": Strategy.RISKY,
     },
 ]
 
