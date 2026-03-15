@@ -1,4 +1,5 @@
 from domain.mode import BettingMode
+from domain.bet import Strategy
 from read import start_read_mode
 from place import start_place_mode
 from modify import start_modify_mode
@@ -9,7 +10,12 @@ def user_select_betting_mode():
     match BettingMode(mode):
         case BettingMode.READ:
             filename = input("What is the filename you're using?") or None
-            return start_read_mode(filename=filename)
+            strategy_input = (
+                input("Filter by strategy? (safe, risky, empty, all) [default: all]: ")
+                or "all"
+            ).strip()
+            strategy = Strategy(strategy_input)
+            return start_read_mode(filename=filename, strategy=strategy)
         case BettingMode.PLACE:
             return start_place_mode()
         case BettingMode.MODIFY:

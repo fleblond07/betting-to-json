@@ -7,15 +7,21 @@ def json_to_betting_list(
 ) -> Optional[BettingList]:
     if strategy_name is Strategy.ALL:
         list_of_bets = []
-        list_of_strategies = content_to_load.keys()
-        for strategy in list_of_strategies:
-            if strategy == "total":
+        for strategy_key in content_to_load.keys():
+            if strategy_key == "total":
                 continue
-            list_of_bets.extend(content_to_load[strategy])
+            for bet in content_to_load[strategy_key]:
+                if bet:
+                    list_of_bets.append({**bet, "strategy": strategy_key})
     else:
         list_of_bets = content_to_load[strategy_name.value]
     if not list_of_bets:
         return None
+
+    if strategy_name is Strategy.ALL:
+        return BettingList(
+            bets=[BettingElement(**bet) for bet in list_of_bets if bet]
+        )
 
     return BettingList(
         bets=[

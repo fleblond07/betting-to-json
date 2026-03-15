@@ -1,4 +1,4 @@
-- [ ] Display lists of all bets
+- [x] Display lists of all bets
 - [ ] Ability to write bets
 - [ ] Total profits per stategy
 - [ ] Weekly totals
