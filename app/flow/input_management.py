@@ -17,6 +17,7 @@ def user_select_betting_mode():
             strategy = Strategy(strategy_input)
             return start_read_mode(filename=filename, strategy=strategy)
         case BettingMode.PLACE:
-            return start_place_mode()
+            filename = input("What is the filename you're using?") or None
+            return start_place_mode(filename=filename)
         case BettingMode.MODIFY:
             return start_modify_mode()
